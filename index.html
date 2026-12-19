@@ -1,94 +1,251 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e4e4e7">
+  <meta name="theme-color" content="#eaeae3">
   <title>Omkar Dhawan | Full Stack Developer</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="card" aria-label="Omkar Dhawan profile badge">
-    <div class="card-top">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
-        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg>
-        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-      </button>
-    </div>
-
-    <div class="card-layout">
-      <section class="content" aria-label="Profile identity badge">
-        <div class="lanyard" aria-hidden="true">
-          <div class="lanyard-strap"><span class="lanyard-eyelet"></span></div>
-          <svg class="lanyard-clasp" viewBox="0 0 100 150" role="presentation">
-            <defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f8f8"/><stop offset=".25" stop-color="#92999d"/><stop offset=".52" stop-color="#f4f4f2"/><stop offset=".78" stop-color="#73797d"/><stop offset="1" stop-color="#d9dcdd"/></linearGradient></defs>
-            <path d="M16 5v17c0 19 13 33 34 33s34-14 34-33V5" fill="none" stroke="url(#metal)" stroke-width="5"/>
-            <path d="M24 6v15c0 14 10 25 26 25s26-11 26-25V6" fill="none" stroke="#666d71" stroke-width="1.5"/>
-            <rect x="39" y="49" width="22" height="15" rx="5" fill="url(#metal)" stroke="#777d80" stroke-width="1.5"/>
-            <path d="M41 63h18l7 20-4 27-12 20-12-20-4-27z" fill="url(#metal)" stroke="#6f7579" stroke-width="2"/>
-            <path d="M50 69v50m-7-33h14m-13 9h12" fill="none" stroke="#777d80" stroke-width="2" stroke-linecap="round"/>
-            <path d="M50 126c-7 0-12 5-12 11 0 5 4 8 9 8h5c8 0 13-5 13-12 0-4-3-7-8-7" fill="none" stroke="url(#metal)" stroke-width="4" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <div class="badge-stack">
-          <div class="back-card" aria-hidden="true">
-            <div class="back-wordmark"><span class="back-monogram">OD</span><span>OMKAR DHAWAN</span></div>
-            <svg class="back-wave" viewBox="0 0 310 150" preserveAspectRatio="none"><path d="M0 150C14 91 58 45 121 36c54-8 93 10 189 44v70Z" fill="currentColor"/></svg>
+  <main class="stage" id="card-stage" aria-label="Omkar Dhawan profile">
+    <div class="profile-layout">
+      <!-- Main Unified Profile Card -->
+      <article class="profile-card">
+        <!-- Hero Banner -->
+        <section class="hero-card" aria-labelledby="profile-name">
+          <div class="hello-tab" aria-hidden="true">
+            <span><strong>Hi</strong> There,</span>
           </div>
 
-          <div class="badge-card" id="badge-card">
-            <div class="badge-inner">
-              <section class="badge-face badge-front" aria-label="Profile card front">
-                <header class="badge-brand">
-                  <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 22c0-8 5-13 14-14-1 7-5 12-14 14Z"/><path d="M10 26c1-6 6-10 15-11-1 7-6 11-15 11Z"/></svg></span>
-                  <span><strong>OMKAR DHAWAN</strong></span>
-                </header>
-                <svg class="lime-corner" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v100C72 74 38 55 17 31 7 20 2 10 0 0Z"/></svg>
-                <div class="portrait-backdrop">
-                  <button class="avatar" id="photo-open" type="button" aria-label="View larger profile photo" aria-haspopup="dialog"><img src="assets/Me.jpeg" alt="Omkar Dhawan" /></button>
-                </div>
-                <div class="profile-copy">
-                  <h1 id="profile-name">Omkar Dhawan</h1>
-                  <p class="role">Full Stack Developer</p>
-                  <button class="flip-control" id="flip-toggle" type="button" aria-controls="badge-card" aria-pressed="false">View technical skills <span aria-hidden="true">↗</span></button>
-                </div>
-                <svg class="front-wave" viewBox="0 0 310 150" preserveAspectRatio="none" aria-hidden="true"><path d="M310 0v150H105c33-25 53-45 67-69 14-25 36-29 66-24 36 7 53-10 72-57Z"/></svg>
-                <button class="wave-contact" id="contact-toggle" type="button" aria-expanded="false" aria-controls="contact-panel" aria-label="Open contact form"><span>Contact Me</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></button>
-              </section>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+            title="Toggle light and dark theme"
+          >
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2.5v2.2m0 14.6v2.2M4.9 4.9l1.6 1.6m11 11 1.6 1.6M2.5 12h2.2m14.6 0h2.2M4.9 19.1l1.6-1.6m11-11 1.6-1.6"/>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/>
+            </svg>
+            <span class="theme-label" id="theme-label">Light</span>
+          </button>
 
-              <section class="badge-face badge-back" aria-label="Technical skills and professional summary" aria-hidden="true">
-                <div class="back-header"><span class="back-monogram">OD</span><div><p>FULL STACK</p><h2>Technical skills</h2></div></div>
-                <div class="skill-list">
-                  <div class="skill"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.15"><ellipse cx="12" cy="12" rx="10" ry="3.9"/><ellipse cx="12" cy="12" rx="10" ry="3.9" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.9" transform="rotate(120 12 12)"/></g></svg>React.js</div>
-                  <div class="skill"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 17V7l10 10V7"/></svg>Next.js</div>
-                  <div class="skill"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="M8 16V8l8 8V8"/></svg>Node.js</div>
-                </div>
-                <p class="back-summary">Full Stack Developer with a PG-DAC from CDAC and a B.E. in Electronics and Telecommunication Engineering. Skilled in Java, .NET, React.js, Next.js, Node.js, REST APIs, microservices, Docker, and AWS, with a strong foundation in OOP and DSA.</p>
-                <button class="flip-control back-flip" id="flip-back" type="button" aria-controls="badge-card">Back to profile <span aria-hidden="true">↩</span></button>
-              </section>
+          <div class="hero-copy">
+            <h1 id="profile-name">
+              <span class="intro-word">I’m</span>
+              <strong class="name-word">Omkar</strong>
+              <span class="surname-word">Dhawan</span>
+            </h1>
+            <div class="title-rule" aria-hidden="true">
+              <span class="rule-dot"></span>
             </div>
+            <p class="role">Full Stack Developer</p>
+            <svg class="hero-signature" viewBox="0 0 190 44" fill="none" aria-hidden="true">
+              <path d="M7 28c14-14 29-22 36-13 5 7-9 22-18 19-8-3 1-21 15-21 9 0 7 15 1 17 8-3 17-15 22-14 4 1-1 14 5 14 7 0 14-15 19-14 4 1 1 13 7 13 7 0 15-17 20-16 4 1-1 16 7 13 9-3 19-9 30-7 11 2 22 0 32-3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 36c22-4 58-8 103-8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity="0.65"/>
+            </svg>
           </div>
-        </div>
-      </section>
 
-      <aside class="contact-panel" id="contact-panel" aria-labelledby="contact-title" aria-hidden="true" inert>
-        <div class="contact-head"><div><h2 id="contact-title"><svg class="ui-icon heading-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Get in touch</h2><p class="form-intro">Send a message and I’ll get back to you.</p></div><button class="contact-close" id="contact-close" type="button" aria-label="Close contact form">×</button></div>
-        <form id="contact-form" novalidate>
-          <div class="form-field"><label for="contact-name"><svg class="ui-icon field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Name</label><input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"><span class="field-error" id="name-error"></span></div>
-          <div class="form-field"><label for="contact-email"><svg class="ui-icon field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email</label><input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="field-error" id="email-error"></span></div>
-          <div class="form-field"><label for="contact-message"><svg class="ui-icon field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 10h8M8 13h5"/></svg>Message</label><textarea id="contact-message" name="message" required aria-describedby="message-error word-count"></textarea><div class="message-meta"><span class="field-error" id="message-error"></span><span id="word-count" aria-live="polite">0 / 250 words</span></div></div>
-          <button class="form-submit" id="submit-button" type="submit">Send Message <span aria-hidden="true">↗</span></button>
-        </form>
+          <!-- Hand-drawn Hero Doodles -->
+          <svg class="doodle doodle-arrow" viewBox="0 0 58 32" fill="none" aria-hidden="true">
+            <path d="M3 24c9-13 21-15 25-6 3 7-7 10-9 3-2-7 10-14 33-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="m46 7 8 6-9 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="doodle doodle-spark-lg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5c.8 5.2 4.3 8.7 9.5 9.5-5.2.8-8.7 4.3-9.5 9.5-.8-5.2-4.3-8.7-9.5-9.5 5.2-.8 8.7-4.3 9.5-9.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <svg class="doodle doodle-spark-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3.5c.6 4.4 4.1 7.9 8.5 8.5-4.4.6-7.9 4.1-8.5 8.5-.6-4.4-4.1-7.9-8.5-8.5 4.4-.6 7.9-4.1 8.5-8.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          </svg>
+          <svg class="doodle doodle-smile" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="13" cy="14" r="1.7" fill="currentColor"/>
+            <circle cx="23" cy="14" r="1.7" fill="currentColor"/>
+            <path d="M10.5 21c3.6 5.2 11.4 5.2 15 0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Portrait Photo -->
+          <figure class="hero-photo">
+            <button
+              class="avatar"
+              id="photo-open"
+              type="button"
+              aria-label="View larger profile photo"
+              aria-haspopup="dialog"
+            >
+              <img src="assets/Me-Photoroom.png" alt="Omkar Dhawan portrait">
+            </button>
+          </figure>
+
+          <!-- Ruler Marks Along Bottom-Left Edge -->
+          <svg class="hero-ruler" viewBox="0 0 240 28" aria-hidden="true">
+            <path d="M4 28V14M12 28V22M20 28V19M28 28V22M36 28V19M44 28V22M52 28V14M60 28V22M68 28V19M76 28V22M84 28V19M92 28V22M100 28V14M108 28V22M116 28V19M124 28V22M132 28V19M140 28V22M148 28V14M156 28V22M164 28V19M172 28V22M180 28V19M188 28V22M196 28V14M204 28V22M212 28V19M220 28V22M228 28V19" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <text x="49.5" y="10.5">1</text>
+            <text x="97.5" y="10.5">2</text>
+            <text x="145.5" y="10.5">3</text>
+            <text x="193.5" y="10.5">4</text>
+          </svg>
+        </section>
+
+        <!-- Bottom Bento Row: Technical Skills (logos only) on LEFT, Contact on RIGHT -->
+        <section class="bento-row" aria-label="Technical skills and contact">
+          <!-- Bottom-Left: Technical Skills Card (3 Logos Stacked Vertically) -->
+          <section class="bento-card skills-tile" aria-labelledby="skills-heading">
+            <div class="skills-head">
+              <h2 class="tile-title" id="skills-heading">Technical Skills</h2>
+              <p class="tile-subtitle">Core tools &amp; technologies</p>
+            </div>
+
+            <div class="skill-logo-list" role="list" aria-label="Technical skills">
+              <!-- React.js -->
+              <div class="skill-logo" role="listitem" title="React.js">
+                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <circle cx="16" cy="16" r="2.7" fill="#00b7d9"/>
+                  <g stroke="#00b7d9" stroke-width="1.7">
+                    <ellipse cx="16" cy="16" rx="12.5" ry="4.9"/>
+                    <ellipse cx="16" cy="16" rx="12.5" ry="4.9" transform="rotate(60 16 16)"/>
+                    <ellipse cx="16" cy="16" rx="12.5" ry="4.9" transform="rotate(120 16 16)"/>
+                  </g>
+                </svg>
+                <span class="skill-name">React.js</span>
+              </div>
+
+              <!-- Next.js -->
+              <div class="skill-logo skill-logo-next" role="listitem" title="Next.js">
+                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <circle cx="16" cy="16" r="13" fill="currentColor"/>
+                  <path d="M11.6 22V10.4l12.2 14.3" stroke="var(--logo-cutout)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M20.4 10.6v7.1" stroke="var(--logo-cutout)" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <span class="skill-name">Next.js</span>
+              </div>
+
+              <!-- Node.js -->
+              <div class="skill-logo" role="listitem" title="Node.js">
+                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M16 2.8 27.6 9.5v13L16 29.2 4.4 22.5v-13L16 2.8Z" fill="#5fa04e"/>
+                  <path d="M16 7.5 23.4 11.8v8.4L16 24.5l-7.4-4.3v-8.4L16 7.5Z" fill="#468138" opacity="0.28"/>
+                  <path d="M12.3 19.6v-7.2l7.4 7.2v-7.2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="skill-name">Node.js</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bottom-Right: Interactive Contact Button Card -->
+          <button
+            class="bento-card contact-tile"
+            id="contact-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="contact-panel"
+          >
+            <span class="contact-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.9"/>
+                <path d="m4.2 7 7.8 5.6L19.8 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+
+            <span class="contact-tile-footer">
+              <span class="contact-tile-text">
+                <span class="tile-title">Contact</span>
+                <span class="tile-subtitle" id="contact-subtitle">get in touch</span>
+              </span>
+              <span class="contact-arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M5.5 5.5 14.5 14.5M14.5 7.5v7h-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </span>
+          </button>
+        </section>
+      </article>
+
+      <!-- Expandable Side Contact Form Panel -->
+      <aside class="contact-panel-wrap" id="contact-panel" aria-labelledby="contact-title" aria-hidden="true" inert>
+        <div class="contact-panel">
+          <div class="contact-head">
+            <div>
+              <p class="message-eyebrow"><span class="status-dot" aria-hidden="true"></span>MESSAGE</p>
+              <h2 id="contact-title">Let’s talk</h2>
+              <p class="form-intro">Send Omkar a quick note.</p>
+            </div>
+            <button class="contact-close" id="contact-close" type="button" aria-label="Close contact form">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <form id="contact-form" novalidate>
+            <div class="form-field">
+              <label for="contact-name">Name</label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Your name"
+                required
+                aria-describedby="name-error"
+              >
+              <span class="field-error" id="name-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email">Email</label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+                aria-describedby="email-error"
+              >
+              <span class="field-error" id="email-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field form-field-message">
+              <label for="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                placeholder="Hi Omkar, I’d love to connect about..."
+                required
+                aria-describedby="message-error"
+              ></textarea>
+              <span class="field-error" id="message-error" aria-live="polite"></span>
+            </div>
+
+            <button class="form-submit" id="submit-button" type="submit">
+              <span>Send Message</span>
+              <svg class="send-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M17.5 2.5 9.2 10.8m8.3-8.3-5.2 15-3.1-6.7-6.7-3.1 15-5.2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
+        </div>
       </aside>
     </div>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><span id="toast-icon" aria-hidden="true">✓</span><span id="toast-message"></span></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span id="toast-icon" aria-hidden="true">✓</span>
+    <span id="toast-message"></span>
+  </div>
+
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Profile photo" aria-hidden="true" inert>
     <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close photo">×</button>
-    <img src="assets/Me.jpeg" alt="Omkar Dhawan, enlarged profile photo">
+    <img src="assets/Me-Photoroom.png" alt="Omkar Dhawan, enlarged profile photo">
   </div>
+
   <script src="profile-card.js" defer></script>
 </body>
 </html>
