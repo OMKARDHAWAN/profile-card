@@ -114,7 +114,6 @@
     .note { margin: 22px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.6; }
     .profile-details { margin-top: 20px; color: var(--muted); font-size: .9rem; line-height: 1.65; }
     .profile-details p { margin: 0; }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
     .action { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 12px; background: var(--accent); color: #fff; font: inherit; font-size: .88rem; font-weight: 650; text-align: center; text-decoration: none; transition: transform .2s ease, opacity .2s ease; }
     .action.secondary { background: transparent; color: var(--accent); }
     .action:hover { transform: translateY(-2px); }
@@ -152,7 +151,6 @@
       .card-top { height: 116px; }
       .content { padding: 0 23px 26px; }
       .avatar { width: 84px; height: 84px; margin-top: -42px; }
-      .actions { grid-template-columns: 1fr; }
       .identity-row { gap: 10px; }
       .identity-row h1 { font-size: clamp(1.35rem, 6.4vw, 1.7rem); }
       .contact-trigger { padding: 8px 10px; font-size: .78rem; }
