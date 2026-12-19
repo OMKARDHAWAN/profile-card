@@ -14,13 +14,72 @@ function updateThemeUI() {
   if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#121311' : '#eaeae3');
 }
 
-themeToggle.addEventListener('click', () => {
-  const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+function setTheme(nextTheme) {
   root.dataset.theme = nextTheme;
   localStorage.setItem('profile-card-theme', nextTheme);
   updateThemeUI();
+}
+
+themeToggle.addEventListener('click', () => {
+  const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  const bounds = themeToggle.getBoundingClientRect();
+  root.style.setProperty('--theme-origin-x', `${bounds.left + bounds.width / 2}px`);
+  root.style.setProperty('--theme-origin-y', `${bounds.top + bounds.height / 2}px`);
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.startViewTransition) {
+    setTheme(nextTheme);
+    return;
+  }
+
+  document.startViewTransition(() => setTheme(nextTheme));
 });
 updateThemeUI();
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+let pointerFrame = 0;
+
+function resetParallax() {
+  for (const property of [
+    '--background-shift-x', '--background-shift-y',
+    '--photo-shift-x', '--photo-shift-y',
+    '--arrow-shift-x', '--arrow-shift-y',
+    '--spark-large-shift-x', '--spark-large-shift-y',
+    '--spark-small-shift-x', '--spark-small-shift-y',
+    '--smile-shift-x', '--smile-shift-y'
+  ]) root.style.setProperty(property, '0px');
+}
+
+if (finePointer.matches && !reduceMotion.matches) {
+  window.addEventListener('pointermove', (event) => {
+    if (reduceMotion.matches) {
+      resetParallax();
+      return;
+    }
+    if (pointerFrame) cancelAnimationFrame(pointerFrame);
+    pointerFrame = requestAnimationFrame(() => {
+      const x = (event.clientX / window.innerWidth - 0.5) * 2;
+      const y = (event.clientY / window.innerHeight - 0.5) * 2;
+      const put = (name, amount) => root.style.setProperty(name, `${amount.toFixed(2)}px`);
+      put('--background-shift-x', x * 5);
+      put('--background-shift-y', y * 5);
+      put('--photo-shift-x', x * -10);
+      put('--photo-shift-y', y * -7);
+      put('--arrow-shift-x', x * 8);
+      put('--arrow-shift-y', y * 6);
+      put('--spark-large-shift-x', x * -5);
+      put('--spark-large-shift-y', y * 4);
+      put('--spark-small-shift-x', x * 4);
+      put('--spark-small-shift-y', y * -5);
+      put('--smile-shift-x', x * -7);
+      put('--smile-shift-y', y * 5);
+    });
+  }, { passive: true });
+  window.addEventListener('pointerleave', resetParallax);
+  reduceMotion.addEventListener('change', (event) => {
+    if (event.matches) resetParallax();
+  });
+}
 
 const toast = document.querySelector('#toast');
 const toastIcon = document.querySelector('#toast-icon');

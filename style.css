@@ -1140,3 +1140,61 @@ body {
     animation: none !important;
   }
 }
+
+/* Subtle layered motion: the page, portrait, and each doodle move at different rates. */
+body::before {
+  content:"";
+  position:fixed;
+  z-index:0;
+  inset:-4%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 22% 28%, rgba(116,234,85,.075), transparent 39%),
+    radial-gradient(ellipse at 82% 76%, rgba(116,234,85,.055), transparent 42%);
+  transform:translate3d(var(--background-shift-x,0px),var(--background-shift-y,0px),0);
+  transition:transform .32s ease-out;
+  will-change:transform;
+}
+.stage { position:relative; z-index:1; }
+.hero-photo {
+  transform:translate3d(var(--photo-shift-x,0px),var(--photo-shift-y,0px),0);
+  transition:transform .32s ease-out;
+  will-change:transform;
+}
+.doodle { transition:transform .3s ease-out; will-change:transform; }
+.doodle-arrow { transform:translate3d(var(--arrow-shift-x,0px),var(--arrow-shift-y,0px),0) rotate(-8deg); }
+.doodle-spark-lg { transform:translate3d(var(--spark-large-shift-x,0px),var(--spark-large-shift-y,0px),0); }
+.doodle-spark-sm { transform:translate3d(var(--spark-small-shift-x,0px),var(--spark-small-shift-y,0px),0); }
+.doodle-smile { transform:translate3d(var(--smile-shift-x,0px),var(--smile-shift-y,0px),0) rotate(10deg); }
+
+/* The card arrives first; the skill and contact tiles follow 100ms apart. */
+.profile-card { animation:profile-card-enter .56s var(--ease-spring) .02s both; }
+.skills-tile { animation:tile-enter .48s var(--ease-spring) .65s backwards; }
+.contact-tile { animation:tile-enter .48s var(--ease-spring) .75s backwards; }
+
+@keyframes profile-card-enter {
+  from { opacity:0; transform:translateY(18px) scale(.985); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes tile-enter {
+  from { opacity:0; translate:0 12px; }
+  to { opacity:1; translate:0 0; }
+}
+
+@supports (view-transition-name: root) {
+  ::view-transition-group(root) { animation-duration:.7s; }
+  ::view-transition-old(root) { animation:none; z-index:1; }
+  ::view-transition-new(root) {
+    z-index:2;
+    animation:theme-radial-reveal .72s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes theme-radial-reveal {
+    from { clip-path:circle(0 at var(--theme-origin-x, 96%) var(--theme-origin-y, 5%)); }
+    to { clip-path:circle(150vmax at var(--theme-origin-x, 96%) var(--theme-origin-y, 5%)); }
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  body::before,.hero-photo,.doodle { transition:none!important; }
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root) { animation:none!important; }
+}
