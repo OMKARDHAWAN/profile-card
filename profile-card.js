@@ -96,31 +96,6 @@
       toastTimeout = window.setTimeout(() => toast.classList.remove('is-visible'), 3600);
     }
 
-    const copyEmailButton = document.querySelector('#copy-email');
-    async function copyText(text) {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-        return;
-      }
-      const temporaryInput = document.createElement('textarea');
-      temporaryInput.value = text;
-      temporaryInput.setAttribute('readonly', '');
-      temporaryInput.style.position = 'fixed';
-      temporaryInput.style.opacity = '0';
-      document.body.append(temporaryInput);
-      temporaryInput.select();
-      const copied = document.execCommand('copy');
-      temporaryInput.remove();
-      if (!copied) throw new Error('Clipboard copy was not available.');
-    }
-    copyEmailButton.addEventListener('click', async () => {
-      try {
-        await copyText(copyEmailButton.dataset.email);
-        showToast(true, 'Email copied!');
-      } catch {
-        showToast(false, 'Email could not be copied. Please try again.');
-      }
-    });
     contactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (submitButton.disabled) return;

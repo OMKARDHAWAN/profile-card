@@ -1,20 +1,22 @@
-[1220/004630.498:ERROR:sandbox\win\src\app_container_base.cc:59] CreateAppContainerProfile failed for AppContainer profile 201922 with HRESULT 0x80070057 (The parameter is incorrect. (0x57))
-[15956:19372:1220/004631.677:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
-[15956:19372:1220/004631.678:ERROR:chrome\browser\component_updater\edge_optimization_guide_models_manifest_installer.cc:264] Edge LLM: catalog update failed: 5
-[15956:19372:1220/004631.766:ERROR:chrome\browser\component_updater\edge_language_detection_model_installer.cc:101] Edge Language Detection Model: On-demand update failed with error: 5
-[15956:19372:1220/004632.388:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+[1220/010048.526:ERROR:sandbox\win\src\app_container_base.cc:59] CreateAppContainerProfile failed for AppContainer profile 201922 with HRESULT 0x80070057 (The parameter is incorrect. (0x57))
+[15880:20784:1220/010049.452:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+[15880:20784:1220/010049.468:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+[15880:20784:1220/010049.488:ERROR:chrome\browser\component_updater\edge_optimization_guide_models_manifest_installer.cc:264] Edge LLM: catalog update failed: 5
+[15880:20784:1220/010049.515:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+[15880:20784:1220/010049.546:ERROR:chrome\browser\component_updater\edge_language_detection_model_installer.cc:101] Edge Language Detection Model: On-demand update failed with error: 5
+[15880:20784:1220/010049.558:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-feature-check="{&quot;flipped&quot;:true,&quot;darkOn&quot;:true,&quot;formOpened&quot;:true,&quot;formClosed&quot;:true,&quot;photoOpened&quot;:true,&quot;photoClosed&quot;:true}"><head>
+<html lang="en" data-theme="dark" data-check="{&quot;opened&quot;:true,&quot;closed&quot;:true,&quot;dark&quot;:true,&quot;flipped&quot;:true,&quot;reduced&quot;:true,&quot;animationsDisabled&quot;:true}"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e4e4e7">
   <title>Omkar Dhawan | Full Stack Developer</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body style="">
+<body>
   <main class="card" aria-label="Omkar Dhawan profile badge">
     <div class="card-top">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme">
         <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
         <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
       </button>
@@ -41,9 +43,9 @@
             <svg class="back-wave" viewBox="0 0 310 150" preserveAspectRatio="none"><path d="M0 150C14 91 58 45 121 36c54-8 93 10 189 44v70Z" fill="currentColor"></path></svg>
           </div>
 
-          <div class="badge-card" id="badge-card">
+          <div class="badge-card is-flipped" id="badge-card">
             <div class="badge-inner">
-              <section class="badge-face badge-front" aria-label="Profile card front" aria-hidden="false">
+              <section class="badge-face badge-front" aria-label="Profile card front" aria-hidden="true" inert="">
                 <header class="badge-brand">
                   <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 22c0-8 5-13 14-14-1 7-5 12-14 14Z"></path><path d="M10 26c1-6 6-10 15-11-1 7-6 11-15 11Z"></path></svg></span>
                   <span><strong>OMKAR DHAWAN</strong></span>
@@ -55,13 +57,13 @@
                 <div class="profile-copy">
                   <h1 id="profile-name">Omkar Dhawan</h1>
                   <p class="role">Full Stack Developer</p>
-                  <button class="flip-control" id="flip-toggle" type="button" aria-controls="badge-card" aria-pressed="false">View technical skills <span aria-hidden="true">↗</span></button>
+                  <button class="flip-control" id="flip-toggle" type="button" aria-controls="badge-card" aria-pressed="true">View technical skills <span aria-hidden="true">↗</span></button>
                 </div>
                 <svg class="front-wave" viewBox="0 0 310 150" preserveAspectRatio="none" aria-hidden="true"><path d="M310 0v150H105c33-25 53-45 67-69 14-25 36-29 66-24 36 7 53-10 72-57Z"></path></svg>
-                <button class="wave-contact" id="copy-email" type="button" data-email="dhawanomkar355@gmail.com" aria-label="Copy email address"><span>Contact Me</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg></button>
+                <button class="wave-contact" id="contact-toggle" type="button" aria-expanded="false" aria-controls="contact-panel" aria-label="Open contact form"><span>Contact Me</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg></button>
               </section>
 
-              <section class="badge-face badge-back" aria-label="Technical skills and professional summary" aria-hidden="true" inert="">
+              <section class="badge-face badge-back" aria-label="Technical skills and professional summary" aria-hidden="false">
                 <div class="back-header"><span class="back-monogram">OD</span><div><p>FULL STACK</p><h2>Technical skills</h2></div></div>
                 <div class="skill-list">
                   <div class="skill"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"></circle><g fill="none" stroke="currentColor" stroke-width="1.15"><ellipse cx="12" cy="12" rx="10" ry="3.9"></ellipse><ellipse cx="12" cy="12" rx="10" ry="3.9" transform="rotate(60 12 12)"></ellipse><ellipse cx="12" cy="12" rx="10" ry="3.9" transform="rotate(120 12 12)"></ellipse></g></svg>React.js</div>
@@ -73,9 +75,6 @@
               </section>
             </div>
           </div>
-        </div>
-        <div class="badge-actions">
-          <button class="contact-trigger" id="contact-toggle" type="button" aria-expanded="false" aria-controls="contact-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>Open contact form</button>
         </div>
       </section>
 
@@ -97,6 +96,6 @@
     <img src="assets/Me.jpeg" alt="Omkar Dhawan, enlarged profile photo">
   </div>
   <script src="profile-card.js" defer=""></script>
-<script>setTimeout(()=>{const card=document.querySelector(".card"),toggle=document.querySelector("#theme-toggle"),formToggle=document.querySelector("#contact-toggle"),form=document.querySelector("#contact-panel"),lightbox=document.querySelector("#lightbox"),flip=document.querySelector("#flip-toggle"),flipBack=document.querySelector("#flip-back");flip.click();const flipped=document.querySelector("#badge-card").classList.contains("is-flipped");flipBack.click();toggle.click();const darkOn=document.documentElement.dataset.theme==="dark";toggle.click();formToggle.click();const formOpened=card.classList.contains("is-contact-open")&&!form.inert;document.querySelector("#contact-close").click();const formClosed=!card.classList.contains("is-contact-open")&&form.inert;document.querySelector("#photo-open").click();const photoOpened=lightbox.classList.contains("is-open");document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape"}));const photoClosed=!lightbox.classList.contains("is-open");document.documentElement.setAttribute("data-feature-check",JSON.stringify({flipped,darkOn,formOpened,formClosed,photoOpened,photoClosed}));},500)</script>
+<script>setTimeout(()=>{const card=document.querySelector(".card"),button=document.querySelector("#contact-toggle"),panel=document.querySelector("#contact-panel");button.click();const opened=card.classList.contains("is-contact-open")&&!panel.inert&&button.getAttribute("aria-expanded")==="true";document.querySelector("#contact-close").click();const closed=!card.classList.contains("is-contact-open")&&panel.inert&&button.getAttribute("aria-expanded")==="false"&&document.activeElement===button;document.querySelector("#theme-toggle").click();const dark=document.documentElement.dataset.theme==="dark";document.querySelector("#flip-toggle").click();const flipped=document.querySelector("#badge-card").classList.contains("is-flipped");const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;const animationsDisabled=getComputedStyle(document.querySelector(".lanyard-strap")).animationName==="none";document.documentElement.setAttribute("data-check",JSON.stringify({opened,closed,dark,flipped,reduced,animationsDisabled}));},500)</script>
 
 </body></html>
